@@ -11,7 +11,7 @@ Written for the people doing the same work on Dogecoin, Litecoin and Bitcoin. It
 
 | Read | If you want |
 |---|---|
-| [REPORT.md](REPORT.md) | the field report: design in one page, measured costs (CPU, bytes, a 24-block consolidation run), what eight weeks of mainnet showed (a load test by one operator: 99.98% of the post-quantum spends are the operator's own), the thirteen findings and their fixes, where the design is weaker, what does and does not carry to other chains |
+| [REPORT.md](REPORT.md), or as a paper: [REPORT.pdf](REPORT.pdf) | the field report: design in one page, measured costs (CPU, bytes, a 24-block consolidation run), what eight weeks of mainnet showed (a load test by one operator: 99.98% of the post-quantum spends are the operator's own), the thirteen findings and their fixes, where the design is weaker, what does and does not carry to other chains |
 | [BITCOIN-PORTING-NOTE.md](BITCOIN-PORTING-NOTE.md) | the companion note: what would have to change to carry this output type to Bitcoin, what it would cost on Bitcoin's limits, where BIP-360 already went instead, and the Blazecoin Quantum Bridge (section 8): the three states a coin passes through and the conversion wallet that carries it across them, on one chain |
 | [DEFECTS.md](DEFECTS.md) | every finding with its severity and, where there is a fix, the commit and the test that pins it |
 | [DESIGN-COMPARISON.md](DESIGN-COMPARISON.md) | this design beside Dogecoin's draft, BIP-360, BIP-361, SHRINCS, Marscoin and Soqucoin, from each project's own text |
@@ -82,6 +82,21 @@ there. The benchmark, known-answer tests and fuzz targets listed below are in it
 - Wallets sign deterministically (FIPS 204 with rnd = 0); consensus accepts any valid FIPS 204 signature. FIPS 204
   context string bound to the chain, hash-committed key, 32-byte key hash, address prefix `BQ`, 52 characters.
   The output type is called P2PQH, pay to post-quantum key hash, in the code and the toolkit.
+
+## How to cite
+
+> hyperminer. *ML-DSA-44 as a native output type on a legacy-script Bitcoin Core fork: a field report.* Version 1.1,
+> 7 December 2026. DOI: [10.5281/zenodo.24956769](https://doi.org/10.5281/zenodo.24956769). Licence: CC BY 4.0.
+
+[REPORT.pdf](REPORT.pdf) is the citable edition, with an abstract; the same text is in [REPORT.md](REPORT.md).
+[CITATION.cff](CITATION.cff) carries the same details in machine-readable form, which GitHub shows as "Cite this
+repository".
+
+## Changes in version 1.1 (7 December 2026)
+
+The field report gains an abstract, keywords and a citation line, and is also published as a PDF. Its text is otherwise
+that of version 1.0.1: no measurement, test vector, patch, defect entry or reference is changed. `CITATION.cff` is new.
+The companion documents are unchanged and keep their 1.0.1 version line.
 
 ## Changes in version 1.0.1 (17 November 2026)
 

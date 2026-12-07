@@ -1,6 +1,32 @@
 # ML-DSA-44 as a native output type on a legacy-script Bitcoin Core fork: a field report
 
-hyperminer (bitcointalk), admin@blazecoin.co.uk. Version 1.0.1, 17 November 2026.
+hyperminer (bitcointalk), admin@blazecoin.co.uk. Version 1.1, 7 December 2026.
+
+## Abstract
+
+Since 16 September 2026 a small proof-of-work chain, a fork of Bitcoin Core 28 with neither SegWit nor Taproot
+active, has enforced ML-DSA-44 (FIPS 204) signatures in consensus through a new native output type. This field
+report records what that choice cost and what broke in the first eight weeks of mainnet operation (blocks 4,250,000
+to 4,417,513), in which about 158,000 post-quantum inputs were verified by every node. It is a load test by one
+operator, not evidence of adoption: 99.98% of the spends came from wallets the author operates, by the author's own
+attribution, which cannot be checked from outside. A post-quantum input is 3,782 bytes against 148 for a classic one
+(25.6 times) and costs 1.8 times the CPU to verify on one untuned build, so block space binds long before
+verification time: a full 1 MB block holds 264 such inputs and a standard transaction 26. A consolidation of 6,243
+outputs, run the day after that range, took 241 transactions, 23.6 MB, 24 full blocks and part of a 25th, and by the
+benchmark about 0.63 seconds of signature checking. Thirteen findings are reported. None was found in the
+cryptographic path, which is weak evidence after eight weeks of one operator's traffic on one build; the most severe
+was in the unmodified base code. The report answers the Phase 2 questions of Dogecoin's post-quantum draft point by
+point, states where the design is weaker and why its activation does not transfer to other chains, and comes with
+test vectors, an independent verifier of about 150 lines, and the queries and scripts that reproduce its chain
+counts.
+
+**Keywords:** post-quantum signatures; ML-DSA; FIPS 204; Bitcoin; UTXO chains; consensus rules; migration; field report.
+
+**How to cite.** hyperminer. *ML-DSA-44 as a native output type on a legacy-script Bitcoin Core fork: a field
+report.* Version 1.1, 7 December 2026. DOI: [10.5281/zenodo.24956769](https://doi.org/10.5281/zenodo.24956769). Licence: CC BY 4.0.
+
+Version 1.1 is the text of version 1.0.1 (17 November 2026) with the abstract, keywords and citation details
+added; nothing else is changed.
 
 ## 1. Summary
 
